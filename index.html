@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harvard University – Executive Analytics</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#a51c30;--gold:#c9a227;--bg:#f3f5f9;--card:#fff;--tx:#1b2433;--mu:#6b7686;--g:#14a44d;--a:#e8a317;--r:#d93b3b}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1}header small{display:block;opacity:.7;font-weight:400;font-size:12px}
+#drop{border:2px dashed #ffffff80;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px}#drop.over{background:#ffffff30}
+button,.btn,select,input{font:inherit;border-radius:6px;border:1px solid #ccd3de;padding:6px 10px;background:#fff;color:var(--tx)}
+button,.btn{cursor:pointer;text-decoration:none}header button,header .btn{background:var(--gold);border:0;color:#111;font-weight:600}
+.bar{display:flex;gap:10px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid #e1e6ee;align-items:center;position:sticky;top:0;z-index:5}
+.bar label{font-size:11px;color:var(--mu);display:flex;flex-direction:column;gap:2px}.bar .p button.on{background:var(--navy);color:#fff}
+main{padding:20px 24px;max-width:1500px;margin:auto}h2{font-size:15px;margin:22px 0 10px;color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 1px 3px #0001}
+.k .n{color:var(--mu);font-size:12px}.k .v{font-size:25px;font-weight:700;margin:2px 0}.k .d{font-size:12px;font-weight:600}.up{color:var(--g)}.dn{color:var(--r)}
+.k .sp{height:36px;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px}
+.ch{height:300px;position:relative}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid #eef1f6;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}th{cursor:pointer;color:var(--mu);font-size:11px;text-transform:uppercase;position:sticky;top:0;background:#fff}
+.tw{max-height:360px;overflow:auto}.pill{padding:2px 8px;border-radius:10px;color:#fff;font-weight:600;font-size:12px}.g{background:var(--g)}.a{background:var(--a)}.r{background:var(--r)}
+#status{font-size:12px;opacity:.85;width:100%}
+</style></head><body>
+<header><h1>Harvard University – Executive Analytics<small>Enrolment · Sales · Marketing &nbsp;|&nbsp; synthetic demo data unless you upload your own</small></h1>
+<label id="drop">⬆ Drop .xlsx / .csv here or click<input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label>
+<a class="btn" href="Harvard_University_Synthetic_Data.xlsx" download>Download Template</a><button id="reset">Reset to Demo Data</button>
+<div id="status"></div></header>
+<div class="bar">
+<div class="p"><label>Date presets</label><span><button data-p="latest">Latest Year</button> <button data-p="12">Last 12 Months</button> <button data-p="all">All Time</button></span></div>
+<label>From<input type="month" id="from"></label><label>To<input type="month" id="to"></label>
+<label>Faculty<select id="f-faculty"></select></label><label>Level<select id="f-level"></select></label><label>Delivery<select id="f-mode"></select></label>
+<label>Team<select id="f-team"></select></label><label>Channel<select id="f-channel"></select></label><button id="clear" style="align-self:end">Clear Filters</button></div>
+<main>
+<div class="kpis" id="kpis"></div>
+<h2>Enrolment Analytics</h2>
+<div class="grid"><div class="card"><b>Enrolment vs Target by Intake</b><div class="ch"><canvas id="cIntake"></canvas></div></div>
+<div class="card"><b>Admissions Funnel</b><div class="ch"><canvas id="cFunnel"></canvas></div></div></div>
+<div class="card" style="margin-top:14px"><b>Programme Performance</b> <span style="color:var(--mu)">(click headers to sort)</span><div class="tw"><table id="tProg"></table></div></div>
+<h2>Sales &amp; Marketing</h2>
+<div class="grid"><div class="card"><b>Monthly Enrolments vs Target</b><div class="ch"><canvas id="cMonthly"></canvas></div></div>
+<div class="card"><b>Team Comparison</b> <span style="color:var(--mu)">(click a bar to filter)</span><div class="ch"><canvas id="cTeam"></canvas></div></div></div>
+<div class="grid" style="margin-top:14px"><div class="card"><b>Rep Leaderboard</b><div class="tw"><table id="tRep"></table></div></div>
+<div class="card"><b>Channel Efficiency</b><div class="tw"><table id="tChan"></table></div></div></div>
+</main>
+<script src="data.js"></script><script src="app.js"></script></body></html>
