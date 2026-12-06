@@ -42,8 +42,8 @@ function render(){
   options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+k.fm(c.parsed.y)}}},scales:{x:{display:false},y:{display:false}}}})});
  // intake chart
  const gi=grp(E,'m'),il=Object.keys(gi).sort(),sm=(l,mode)=>il.map(m=>sum(gi[m].filter(r=>r.mode===mode),'enr'));
- mk('cIntake','bar',{labels:il,datasets:[{label:'On-Campus',data:sm(il,'On-Campus'),backgroundColor:'#a51c30',stack:'s'},{label:'Online',data:sm(il,'Online'),backgroundColor:'#e08a97',stack:'s'},
-  {type:'line',label:'Target',data:il.map(m=>sum(gi[m],'tgt')),borderColor:'#e8a317',backgroundColor:'#e8a317',borderWidth:3}]},{o:{scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}}}});
+ mk('cIntake','bar',{labels:il,datasets:[{label:'On-Campus',data:sm(il,'On-Campus'),backgroundColor:'#a51c30',stack:'s',order:1},{label:'Online',data:sm(il,'Online'),backgroundColor:'#e08a97',stack:'s',order:1},
+  {type:'line',label:'Target',data:il.map(m=>sum(gi[m],'tgt')),borderColor:'#e8a317',backgroundColor:'#e8a317',borderWidth:3,order:0}]},{o:{scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}}}});
  mk('cFunnel','bar',{labels:['Applications','Offers','Enrolled'],datasets:[{label:'Students',data:[sum(E,'apps'),sum(E,'offers'),sum(E,'enr')],backgroundColor:['#e08a97','#a51c30','#e8a317']}]},
   {o:{indexAxis:'y',scales:{x:{beginAtZero:true}}},cb:{afterLabel:c=>c.dataIndex?` ${pc(div(c.parsed.x,sum(E,'apps')))} of applications`:''}});
  // sales monthly
@@ -54,7 +54,7 @@ function render(){
   {o:{scales:{y:{beginAtZero:true}},onClick:(e,els,ch)=>{const i=ch.getElementsAtEventForMode(e,'index',{intersect:false},true)[0]?.index;if(i!=null){F.team=F.team===tl[i]?'':tl[i];$('#f-team').value=F.team;render()}}},
    cb:{afterLabel:c=>c.datasetIndex?'':` Achievement: ${pc(div(c.parsed.y,sum(gt[tl[c.dataIndex]],'tgt')))}`}});
  // tables
- const ach=r=>`<span class="pill ${r.ach>=1?'g':r.ach>=.9?'a':'r'}">${pc(r.ach)}</span>`,AG=(rs,x)=>({...x,enr:sum(rs,'enr'),tgt:sum(rs,'tgt'),ach:div(sum(rs,'enr'),sum(rs,'tgt')),rev:sum(rs,'rev')});
+ const ach=v=>`<span class="pill ${v>=1?'g':v>=.9?'a':'r'}">${pc(v)}</span>`,AG=(rs,x)=>({...x,enr:sum(rs,'enr'),tgt:sum(rs,'tgt'),ach:div(sum(rs,'enr'),sum(rs,'tgt')),rev:sum(rs,'rev')});
  tbl('tProg',[['prog','Programme','l'],['level','Level','l'],['faculty','Faculty','l'],['enr','Enrolled',0,fmt],['tgt','Target',0,fmt],['ach','Achievement',0,ach],['intl','Intl %',0,(v,r)=>pc(v)],['rev','Revenue',0,rm]],
   Object.entries(grp(E,'prog')).map(([p,rs])=>({...AG(rs,{prog:p,level:rs[0].level,faculty:rs[0].faculty}),intl:div(sum(rs,'intl'),sum(rs,'enr'))})),'enr');
  tbl('tRep',[['rank','#','l'],['rep','Rep','l'],['team','Team','l'],['enr','Enrolled',0,fmt],['tgt','Target',0,fmt],['ach','Achv.',0,ach],['conv','Conv.',0,pc],['rev','Revenue',0,rm]],
@@ -74,6 +74,10 @@ tabs.forEach(tab=>{
  tab.onclick=()=>showTab(tab.dataset.view);
  tab.onkeydown=e=>{let i=tabs.indexOf(tab);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();tabs[i].focus();showTab(tabs[i].dataset.view)};
 });
+const filterMq=window.matchMedia('(max-width:760px)');let filtersExpanded=false;
+function syncFilters(){const compact=filterMq.matches;$('#filterControls').hidden=compact&&!filtersExpanded;$('#filterToggle').setAttribute('aria-expanded',String(!compact||filtersExpanded));$('#filterToggle').textContent=compact?(filtersExpanded?'Hide filters':'Show filters'):'Filters'}
+$('#filterToggle').onclick=()=>{filtersExpanded=!filtersExpanded;syncFilters()};
+window.addEventListener('resize',syncFilters);syncFilters();
 FK.forEach(k=>$('#f-'+k).onchange=e=>{F[k]=e.target.value;render()});
 $('#from').onchange=e=>{F.from=e.target.value;render()};$('#to').onchange=e=>{F.to=e.target.value;render()};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>preset(b.dataset.p));
