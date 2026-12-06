@@ -7,5 +7,8 @@ Static app (HTML/CSS/JS, Chart.js + SheetJS via CDN). Uploads are parsed in-brow
 Campus photos in `assets/` are credited in the dashboard footer:
 - Harvard Yard by David Adam Kess and the Science Center by Rizka: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Holworthy Gate by Daderot: public domain.
+- Widener Library by Joseph Williams: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- Carpenter Center by Bobak Ha'Eri: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- Harvard Museum of Natural History by Bostonian13: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 The Veritas shield is Harvard University's trademark. This independent demo is not endorsed by Harvard.

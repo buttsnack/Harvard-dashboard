@@ -48,7 +48,7 @@ function render(){
   {o:{indexAxis:'y',scales:{x:{beginAtZero:true}}},cb:{afterLabel:c=>c.dataIndex?` ${pc(div(c.parsed.x,sum(E,'apps')))} of applications`:''}});
  // sales monthly
  const gm=grp(S,'m'),sl=Object.keys(gm).sort();
- mk('cMonthly','bar',{labels:sl,datasets:[{label:'Enrolled',data:sl.map(m=>sum(gm[m],'enr')),backgroundColor:'#a51c30'},{type:'line',label:'Target',data:sl.map(m=>sum(gm[m],'tgt')),borderColor:'#e8a317',backgroundColor:'#e8a317',borderWidth:3}]},{o:{scales:{y:{beginAtZero:true}}}});
+ mk('cMonthly','bar',{labels:sl,datasets:[{label:'Enrolled',data:sl.map(m=>sum(gm[m],'enr')),backgroundColor:'#a51c30',order:1},{type:'line',label:'Target',data:sl.map(m=>sum(gm[m],'tgt')),borderColor:'#e8a317',backgroundColor:'#e8a317',borderWidth:3,order:0}]},{o:{scales:{y:{beginAtZero:true}}}});
  const gt=grp(S,'team'),tl=Object.keys(gt).sort(),hi=t=>!F.team||F.team===t;
  mk('cTeam','bar',{labels:tl,datasets:[{label:'Enrolled',data:tl.map(t=>sum(gt[t],'enr')),backgroundColor:tl.map(t=>hi(t)?'#a51c30':'#a51c3040')},{label:'Target',data:tl.map(t=>sum(gt[t],'tgt')),backgroundColor:tl.map(t=>hi(t)?'#e8a317':'#e8a31740')}]},
   {o:{scales:{y:{beginAtZero:true}},onClick:(e,els,ch)=>{const i=ch.getElementsAtEventForMode(e,'index',{intersect:false},true)[0]?.index;if(i!=null){F.team=F.team===tl[i]?'':tl[i];$('#f-team').value=F.team;render()}}},
@@ -74,6 +74,21 @@ tabs.forEach(tab=>{
  tab.onclick=()=>showTab(tab.dataset.view);
  tab.onkeydown=e=>{let i=tabs.indexOf(tab);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();tabs[i].focus();showTab(tabs[i].dataset.view)};
 });
+const FACILITIES={
+ widener:{type:'Research library',title:'Widener Library',description:'A landmark research library on Harvard Yard, Widener is a central part of Harvard Library and supports research across the humanities and social sciences.',image:'assets/widener-library.jpg',alt:'Widener Library entrance with banners',url:'https://library.harvard.edu/'},
+ carpenter:{type:'Art and architecture',title:'Carpenter Center for the Visual Arts',description:'Harvard’s center for contemporary art, exhibitions, research, and public programs, housed in Le Corbusier’s only building in North America.',image:'assets/carpenter-center.jpg',alt:'The east facade of the Carpenter Center for the Visual Arts',url:'https://carpenter.center/about'},
+ naturalHistory:{type:'Museum',title:'Harvard Museum of Natural History',description:'Explore Harvard’s natural history collections through exhibits about animals, fossils, minerals, and the natural world.',image:'assets/harvard-natural-history.jpg',alt:'The Harvard Museum of Natural History building',url:'https://hmnh.harvard.edu/'}
+};
+const facilityDialog=$('#facilityDialog');
+document.querySelectorAll('[data-facility]').forEach(card=>card.onclick=()=>{
+ const facility=FACILITIES[card.dataset.facility];
+ $('#facilityType').textContent=facility.type;$('#facilityTitle').textContent=facility.title;
+ $('#facilityDescription').textContent=facility.description;$('#facilityImage').src=facility.image;
+ $('#facilityImage').alt=facility.alt;$('#facilityLink').href=facility.url;facilityDialog.showModal()
+});
+$('#facilityDialogClose').onclick=()=>facilityDialog.close();
+facilityDialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();facilityDialog.close()}});
+facilityDialog.addEventListener('click',e=>{if(e.target===facilityDialog)facilityDialog.close()});
 const filterMq=window.matchMedia('(max-width:760px)');let filtersExpanded=false;
 function syncFilters(){const compact=filterMq.matches;$('#filterControls').hidden=compact&&!filtersExpanded;$('#filterToggle').setAttribute('aria-expanded',String(!compact||filtersExpanded));$('#filterToggle').textContent=compact?(filtersExpanded?'Hide filters':'Show filters'):'Filters'}
 $('#filterToggle').onclick=()=>{filtersExpanded=!filtersExpanded;syncFilters()};

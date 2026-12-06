@@ -49,6 +49,26 @@ header button:hover,header .btn:hover{background:#f0d998}
 .campus-tile{min-height:144px}
 .campus-tile img{object-position:center 53%}
 .campus-photo figcaption{position:absolute;inset:auto 0 0;padding:26px 14px 10px;color:#fff;font-size:12px;font-weight:650;background:linear-gradient(transparent,#1d1714a6)}
+.facilities-section{max-width:1500px;margin:20px auto 0;padding:0 28px}
+.facilities-section h2{font:600 21px/1.2 Georgia,"Times New Roman",serif;color:#68182a;margin:0 0 6px}
+.facilities-intro{color:var(--mu);margin:0 0 12px}
+.facility-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.facility-card{display:flex;flex-direction:column;overflow:hidden;padding:0;border:1px solid #eee8e0;border-radius:9px;background:#fff;text-align:left;box-shadow:0 2px 8px #2c20120a}
+.facility-card:hover{transform:translateY(-2px);box-shadow:0 7px 18px #2c20121a}
+.facility-card img{width:100%;height:150px;object-fit:cover}
+.facility-card-copy{display:grid;gap:4px;padding:12px 14px}
+.facility-type{color:#762136;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.facility-name{font:600 16px/1.3 Georgia,"Times New Roman",serif}
+.facility-hint{margin-top:3px;color:var(--mu);font-size:12px}
+.facility-dialog{position:relative;width:min(760px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);padding:0;border:0;border-radius:12px;overflow:auto;box-shadow:0 18px 60px #17100d55}
+.facility-dialog::backdrop{background:#17100db3}
+.facility-dialog-content{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:320px}
+.facility-dialog-content>img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.facility-dialog-copy{align-self:center;padding:30px}
+.facility-dialog-copy h2{margin:8px 0 12px;color:#68182a;font:600 25px/1.15 Georgia,"Times New Roman",serif}
+.facility-dialog-copy p{color:#4b4540}
+.facility-dialog-copy a{display:inline-block;margin-top:8px;color:#762136;font-weight:650}
+.facility-dialog-close{position:absolute;top:10px;right:10px;z-index:1;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#fff;font-size:23px;line-height:1}
 main{padding:18px 28px 30px;max-width:1500px;margin:auto}
 main>h2{font:600 21px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;margin:25px 0 12px;color:#68182a}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -67,8 +87,8 @@ th{cursor:pointer;color:var(--mu);font-size:11px;text-transform:uppercase;positi
 #status{font-size:12px;color:#f6e8df;width:100%}
 .photo-credits{max-width:1500px;margin:0 auto;padding:0 28px 28px;color:var(--mu);font-size:11px}
 .photo-credits a{color:#762136}
-@media(max-width:760px){header{padding:13px 16px}.view-tabs{width:100%}.settings-panel{padding:0 16px;margin:20px auto}.campus-showcase{padding:0 16px;margin-top:15px;grid-template-columns:1fr}.campus-lead{min-height:235px}.campus-aside{grid-template-columns:1fr 1fr;grid-template-rows:150px}.campus-tile{min-height:150px}.campus-intro{padding:22px}.bar{padding:10px 16px;position:static;top:auto;align-items:flex-start}.filter-toggle{display:inline-flex}.filter-controls{flex-basis:100%}main{padding:14px 16px 24px}.photo-credits{padding:0 16px 22px}}
-@media(max-width:520px){.brand{min-width:0}.brand img{width:44px;height:44px}.brand-name{font-size:17px}.campus-aside{grid-template-columns:1fr;grid-template-rows:150px 150px}.grid{grid-template-columns:minmax(0,1fr)}.ch{height:250px}.bar .p{width:100%}.photo-credits{font-size:10px}}
+@media(max-width:760px){header{padding:13px 16px}.view-tabs{width:100%}.settings-panel{padding:0 16px;margin:20px auto}.campus-showcase{padding:0 16px;margin-top:15px;grid-template-columns:1fr}.campus-lead{min-height:235px}.campus-aside{grid-template-columns:1fr 1fr;grid-template-rows:150px}.campus-tile{min-height:150px}.campus-intro{padding:22px}.facilities-section{padding:0 16px}.bar{padding:10px 16px;position:static;top:auto;align-items:flex-start}.filter-toggle{display:inline-flex}.filter-controls{flex-basis:100%}main{padding:14px 16px 24px}.photo-credits{padding:0 16px 22px}}
+@media(max-width:520px){.brand{min-width:0}.brand img{width:44px;height:44px}.brand-name{font-size:17px}.campus-aside{grid-template-columns:1fr;grid-template-rows:150px 150px}.facility-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.facility-card img{height:105px}.facility-card-copy{padding:9px}.facility-name{font-size:14px}.facility-dialog-content{grid-template-columns:1fr}.facility-dialog-content>img{height:190px;min-height:190px}.facility-dialog-copy{padding:22px}.grid{grid-template-columns:minmax(0,1fr)}.ch{height:250px}.bar .p{width:100%}.photo-credits{font-size:10px}}
 </style></head><body>
 <header>
 <a class="brand" href="https://www.harvard.edu/about/history/shields/" target="_blank" rel="noopener" aria-label="Harvard University Veritas shield information">
@@ -92,6 +112,17 @@ th{cursor:pointer;color:var(--mu);font-size:11px;text-transform:uppercase;positi
 <figure class="campus-photo campus-tile"><img src="assets/harvard-science-center.jpg" alt="The Harvard Science Center seen from the Yard" loading="lazy"><figcaption>Science Center</figcaption></figure>
 <figure class="campus-photo campus-tile"><img src="assets/harvard-holworthy-gate.jpg" alt="The leafy Holworthy Gate in Harvard Yard" loading="lazy"><figcaption>Holworthy Gate · Harvard Yard</figcaption></figure>
 </div></section>
+<section class="facilities-section" aria-labelledby="facilitiesTitle">
+<h2 id="facilitiesTitle">Explore Harvard facilities</h2><p class="facilities-intro">Open a campus landmark to learn what happens inside.</p>
+<div class="facility-grid">
+<button class="facility-card" type="button" data-facility="widener" aria-haspopup="dialog"><img src="assets/widener-library.jpg" alt="Widener Library entrance with banners" loading="lazy"><span class="facility-card-copy"><span class="facility-type">Research library</span><span class="facility-name">Widener Library</span><span class="facility-hint">Read the introduction →</span></span></button>
+<button class="facility-card" type="button" data-facility="carpenter" aria-haspopup="dialog"><img src="assets/carpenter-center.jpg" alt="The east facade of the Carpenter Center for the Visual Arts" loading="lazy"><span class="facility-card-copy"><span class="facility-type">Art and architecture</span><span class="facility-name">Carpenter Center</span><span class="facility-hint">Read the introduction →</span></span></button>
+<button class="facility-card" type="button" data-facility="naturalHistory" aria-haspopup="dialog"><img src="assets/harvard-natural-history.jpg" alt="The Harvard Museum of Natural History building" loading="lazy"><span class="facility-card-copy"><span class="facility-type">Museum</span><span class="facility-name">Museum of Natural History</span><span class="facility-hint">Read the introduction →</span></span></button>
+</div></section>
+<dialog id="facilityDialog" class="facility-dialog" aria-labelledby="facilityTitle">
+<button id="facilityDialogClose" class="facility-dialog-close" type="button" aria-label="Close facility introduction">×</button>
+<div class="facility-dialog-content"><img id="facilityImage" src="assets/widener-library.jpg" alt="">
+<div class="facility-dialog-copy"><span id="facilityType" class="facility-type"></span><h2 id="facilityTitle"></h2><p id="facilityDescription"></p><a id="facilityLink" href="https://library.harvard.edu/" target="_blank" rel="noopener">Visit the official facility site ↗</a></div></div></dialog>
 <div class="bar"><button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filterControls">Show filters</button>
 <div id="filterControls" class="filter-controls" hidden>
 <div class="p"><label>Date presets</label><span><button data-p="latest">Latest Year</button> <button data-p="12">Last 12 Months</button> <button data-p="all">All Time</button></span></div>
@@ -110,6 +141,6 @@ th{cursor:pointer;color:var(--mu);font-size:11px;text-transform:uppercase;positi
 <div class="grid" style="margin-top:14px"><div class="card"><b>Rep Leaderboard</b><div class="tw"><table id="tRep"></table></div></div>
 <div class="card"><b>Channel Efficiency</b><div class="tw"><table id="tChan"></table></div></div></div>
 </main>
-<footer class="photo-credits">Campus photos: <a href="https://commons.wikimedia.org/wiki/File:Harvard_University,._November,_2019._pic.bb8.jpg" target="_blank" rel="noopener">Harvard Yard, David Adam Kess</a> and <a href="https://commons.wikimedia.org/wiki/File:Harvard_Science_Center_from_the_Yard.jpg" target="_blank" rel="noopener">Science Center, Rizka</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Holworthy_Gate_(Harvard_Yard)_-_IMG_8982.JPG" target="_blank" rel="noopener">Holworthy Gate, Daderot</a>, public domain. Harvard's Veritas shield is a Harvard trademark; this synthetic-data demo is independent and not endorsed by Harvard.</footer>
+<footer class="photo-credits">Campus photos: <a href="https://commons.wikimedia.org/wiki/File:Harvard_University,._November,_2019._pic.bb8.jpg" target="_blank" rel="noopener">Harvard Yard, David Adam Kess</a> and <a href="https://commons.wikimedia.org/wiki/File:Harvard_Science_Center_from_the_Yard.jpg" target="_blank" rel="noopener">Science Center, Rizka</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Holworthy_Gate_(Harvard_Yard)_-_IMG_8982.JPG" target="_blank" rel="noopener">Holworthy Gate, Daderot</a>, public domain.<br>Facility photos: <a href="https://commons.wikimedia.org/wiki/File:Harvard_University_Widener_Library.jpg" target="_blank" rel="noopener">Widener Library, Joseph Williams</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-02-East_view.jpg" target="_blank" rel="noopener">Carpenter Center, Bobak Ha'Eri</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Harvard_Museum_of_Natural_History_2.JPG" target="_blank" rel="noopener">Natural History Museum, Bostonian13</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photos cropped for display.<br>Harvard's Veritas shield is a Harvard trademark; this synthetic-data demo is independent and not endorsed by Harvard.</footer>
 </div>
 <script src="data.js"></script><script src="app.js"></script></body></html>
