@@ -68,18 +68,24 @@ function tbl(id,cols,rows,def){const s=TS[id]??={k:def,d:-1};rows=[...rows].sort
  (rows.length?rows.map(r=>'<tr>'+cols.map(c=>`<td class="${c[2]?'l':''}">${c[3]?c[3](r[c[0]],r):r[c[0]]}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${cols.length}" class="l">No data for current filters</td></tr>`)+'</tbody>';
  el.querySelectorAll('th').forEach(h=>h.onclick=()=>{s.d=s.k===h.dataset.k?-s.d:-1;s.k=h.dataset.k;render()})}
 // ---- events ----
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function showTab(view){tabs.forEach(tab=>{const selected=tab.dataset.view===view;tab.setAttribute('aria-selected',selected);tab.tabIndex=selected?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected})}
+tabs.forEach(tab=>{
+ tab.onclick=()=>showTab(tab.dataset.view);
+ tab.onkeydown=e=>{let i=tabs.indexOf(tab);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();tabs[i].focus();showTab(tabs[i].dataset.view)};
+});
 FK.forEach(k=>$('#f-'+k).onchange=e=>{F[k]=e.target.value;render()});
 $('#from').onchange=e=>{F.from=e.target.value;render()};$('#to').onchange=e=>{F.to=e.target.value;render()};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>preset(b.dataset.p));
 $('#clear').onclick=()=>{FK.forEach(k=>{F[k]='';$('#f-'+k).value=''});preset('all')};
-$('#reset').onclick=()=>{$('#file').value='';setData(window.DEMO,'Demo data')};
+$('#reset').onclick=()=>{$('#file').value='';setData(window.DEMO,'Demo data');showTab('dashboard')};
 async function load(files){const raw={...RAW},got=[];
  try{for(const f of files){const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
   for(const n of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}),h=Object.keys(rows[0]||{}).map(x=>x.trim());
    rows.forEach(r=>Object.keys(r).forEach(k=>{if(k!==k.trim()){r[k.trim()]=r[k];delete r[k]}}));
    const t=h.includes('Intake')?'enrolment':h.includes('Rep')?'sales':h.includes('Channel')&&h.includes('Spend')?'marketing':null;if(t){raw[t]=rows;got.push(t+' ('+rows.length+')')}}}
   if(!got.length)throw Error('No recognised columns. Expected Enrolment (Intake…), Sales (Rep…) or Marketing (Channel, Spend…) headers.');
-  setData(raw,'Uploaded: '+got.join(', '))}catch(e){alert('Upload failed: '+e.message)}}
+  setData(raw,'Uploaded: '+got.join(', '));showTab('dashboard')}catch(e){alert('Upload failed: '+e.message)}}
 const dz=$('#drop');$('#file').onchange=e=>load(e.target.files);
 ['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
 ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));

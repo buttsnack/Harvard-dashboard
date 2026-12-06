@@ -13,9 +13,17 @@ header{background:linear-gradient(112deg,#761426,var(--navy) 62%,#8d172b);color:
 .brand img{width:52px;height:52px;object-fit:contain;background:#fff;border:2px solid #e8dcb7;border-radius:50%;padding:4px}
 .brand-name{display:block;font:600 19px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.025em}
 .brand small{display:block;color:#f1dfd4;font-size:12px;margin-top:4px}
-.header-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-#drop{border:1px solid #ffffff80;border-radius:6px;padding:8px 13px;cursor:pointer;font-size:12px;color:#fff;background:#ffffff12}
-#drop:hover,#drop.over{background:#ffffff2b}
+[hidden]{display:none!important}
+.view-tabs{display:flex;gap:8px;align-items:center}
+header .view-tabs button{background:#ffffff12;border:1px solid #ffffff80;color:#fff;font-weight:600}
+header .view-tabs button:hover{background:#ffffff2b}
+header .view-tabs button[aria-selected="true"],header .view-tabs button[aria-selected="true"]:hover{background:#e2c77f;border-color:#e2c77f;color:#36230f}
+#drop{display:inline-flex;align-items:center;border:1px solid #d5cec5;border-radius:6px;padding:7px 10px;cursor:pointer;font-size:13px;color:var(--tx);background:#fff}
+#drop:hover,#drop.over{border-color:var(--navy);background:#fffaf0}
+.settings-panel{max-width:900px;margin:32px auto;padding:0 28px}
+.settings-panel h2{font:600 21px/1.2 Georgia,"Times New Roman",serif;color:#68182a;margin:0 0 8px}
+.settings-panel p{color:var(--mu);margin:0 0 18px}
+.settings-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 button,.btn,select,input{font:inherit;border-radius:6px;border:1px solid #d5cec5;padding:7px 10px;background:#fff;color:var(--tx)}
 button,.btn{cursor:pointer;text-decoration:none;transition:background .16s ease,border-color .16s ease,transform .16s ease}
 button:hover,.btn:hover{border-color:var(--navy)}
@@ -57,16 +65,23 @@ th{cursor:pointer;color:var(--mu);font-size:11px;text-transform:uppercase;positi
 #status{font-size:12px;color:#f6e8df;width:100%}
 .photo-credits{max-width:1500px;margin:0 auto;padding:0 28px 28px;color:var(--mu);font-size:11px}
 .photo-credits a{color:#762136}
-@media(max-width:760px){header{padding:13px 16px}.campus-showcase{padding:0 16px;margin-top:15px;grid-template-columns:1fr}.campus-lead{min-height:235px}.campus-aside{grid-template-columns:1fr 1fr;grid-template-rows:150px}.campus-tile{min-height:150px}.campus-intro{padding:22px}.bar{padding:10px 16px;top:0}main{padding:14px 16px 24px}.photo-credits{padding:0 16px 22px}}
-@media(max-width:520px){.brand{min-width:0}.brand img{width:44px;height:44px}.brand-name{font-size:17px}.header-actions{width:100%}.campus-aside{grid-template-columns:1fr;grid-template-rows:150px 150px}.grid{grid-template-columns:minmax(0,1fr)}.ch{height:250px}.bar .p{width:100%}.photo-credits{font-size:10px}}
+@media(max-width:760px){header{padding:13px 16px}.view-tabs{width:100%}.settings-panel{padding:0 16px;margin:20px auto}.campus-showcase{padding:0 16px;margin-top:15px;grid-template-columns:1fr}.campus-lead{min-height:235px}.campus-aside{grid-template-columns:1fr 1fr;grid-template-rows:150px}.campus-tile{min-height:150px}.campus-intro{padding:22px}.bar{padding:10px 16px;top:0}main{padding:14px 16px 24px}.photo-credits{padding:0 16px 22px}}
+@media(max-width:520px){.brand{min-width:0}.brand img{width:44px;height:44px}.brand-name{font-size:17px}.campus-aside{grid-template-columns:1fr;grid-template-rows:150px 150px}.grid{grid-template-columns:minmax(0,1fr)}.ch{height:250px}.bar .p{width:100%}.photo-credits{font-size:10px}}
 </style></head><body>
 <header>
 <a class="brand" href="https://www.harvard.edu/about/history/shields/" target="_blank" rel="noopener" aria-label="Harvard University Veritas shield information">
 <img src="assets/harvard-shield.png" alt="Harvard Veritas shield"><span><span class="brand-name">Harvard University</span><small>Executive Analytics · independent demo</small></span></a>
-<div class="header-actions">
-<label id="drop">⬆ Drop .xlsx / .csv here or click<input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label>
-<a class="btn" href="Harvard_University_Synthetic_Data.xlsx" download>Download Template</a><button id="reset">Reset to Demo Data</button>
-</div><div id="status"></div></header>
+<nav class="view-tabs" role="tablist" aria-label="Dashboard sections">
+<button id="dashboardTab" type="button" role="tab" aria-selected="true" aria-controls="dashboardView" tabindex="0" data-view="dashboard">Dashboard</button>
+<button id="settingsTab" type="button" role="tab" aria-selected="false" aria-controls="settingsView" tabindex="-1" data-view="settings">Settings</button>
+</nav><div id="status"></div></header>
+<section id="settingsView" class="settings-panel" role="tabpanel" aria-labelledby="settingsTab" hidden>
+<div class="card"><h2>Data settings</h2><p>Upload your own spreadsheet, download the template, or restore the sample dashboard data.</p>
+<div class="settings-actions">
+<label id="drop">⬆ Upload .xlsx / .csv<input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label>
+<a class="btn" href="Harvard_University_Synthetic_Data.xlsx" download>Download Template</a><button id="reset" type="button">Reset to Demo Data</button>
+</div></div></section>
+<div id="dashboardView" role="tabpanel" aria-labelledby="dashboardTab">
 <section class="campus-showcase" aria-label="Harvard campus">
 <figure class="campus-photo campus-lead"><img src="assets/harvard-yard.jpg" alt="Harvard Yard in autumn, with students walking toward a campus building" fetchpriority="high">
 <div class="campus-intro"><span class="campus-eyebrow">Cambridge, Massachusetts</span><h2>Harvard, through the numbers.</h2><p>A campus-inspired view of enrolment, admissions, and outreach.</p></div>
@@ -93,4 +108,5 @@ th{cursor:pointer;color:var(--mu);font-size:11px;text-transform:uppercase;positi
 <div class="card"><b>Channel Efficiency</b><div class="tw"><table id="tChan"></table></div></div></div>
 </main>
 <footer class="photo-credits">Campus photos: <a href="https://commons.wikimedia.org/wiki/File:Harvard_University,._November,_2019._pic.bb8.jpg" target="_blank" rel="noopener">Harvard Yard, David Adam Kess</a> and <a href="https://commons.wikimedia.org/wiki/File:Harvard_Science_Center_from_the_Yard.jpg" target="_blank" rel="noopener">Science Center, Rizka</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Holworthy_Gate_(Harvard_Yard)_-_IMG_8982.JPG" target="_blank" rel="noopener">Holworthy Gate, Daderot</a>, public domain. Harvard's Veritas shield is a Harvard trademark; this synthetic-data demo is independent and not endorsed by Harvard.</footer>
+</div>
 <script src="data.js"></script><script src="app.js"></script></body></html>
